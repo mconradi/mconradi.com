@@ -16,7 +16,7 @@
   --space-lg: 2.5rem;
   --space-xl: 4rem;
   --font: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  /* Match Spotify column height to two SoundCloud players + gap (see .embed--spotify) */
+  /* Match Spotify column height to three SoundCloud players + gaps (see .embed--spotify) */
   --embed-soundcloud-height: 300px;
   --header-offset: 4rem;
 }
@@ -674,10 +674,27 @@ main {
   border: 0;
 }
 
-/* Side-by-side with two SoundCloud rows: stretch album embed to similar total height */
+/* Desktop: stretch Spotify to the same height as the three SoundCloud players */
 @media (min-width: 720px) {
-  .embed--spotify iframe {
-    height: calc(2 * var(--embed-soundcloud-height) + var(--space-md));
+  .grid-2 > .card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .grid-2 > .card .embed--spotify {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .grid-2 > .card .embed--spotify iframe {
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+    min-height: calc(
+      3 * var(--embed-soundcloud-height) + 2 * var(--space-md) + 4px
+    );
   }
 }
 
